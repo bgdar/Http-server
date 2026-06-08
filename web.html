@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> example Interaktif web</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #818cf8 100%);
+            height: 120px;
+            position: relative;
+        }
+
+        .profile-img-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            padding: 4px;
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 60px 30px 30px;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            border-radius: 50%;
+            background: var(--bg);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navigasi Tab */
+        .tab-nav {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s ease;
+            width: 100%;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        /* Konten Tab */
+        .tab-content {
+            padding: 10px 0;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tombol Interaktif */
+        .action-container {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="card-header">
+            <div class="profile-img-container">
+                <!-- Ganti URL gambar di bawah dengan foto Anda -->
+                <img src="https://unsplash.com" alt="Foto Profil" class="profile-img">
+            </div>
+        </div>
+        <div class="card-body">
+            <h2 class="name">Alya Permata</h2>
+            <p class="role">UI/UX Designer & Developer</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="GitHub">G</a>
+                <a href="#" class="social-link" title="LinkedIn">in</a>
+                <a href="#" class="social-link" title="Twitter">Tw</a>
+            </div>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('about')">Tentang</button>
+                <button class="tab-btn" onclick="switchTab('skills')">Keahlian</button>
+                <button class="tab-btn" onclick="switchTab('contact')">Kontak</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="about">
+                    <p>Halo! Saya adalah seorang desainer dan developer dengan fokus menciptakan antarmuka yang intuitif dan menarik. Saya memiliki pengalaman lebih dari 3 tahun dalam mengubah ide kreatif menjadi produk digital yang ramah pengguna.</p>
+                </div>
+                <div class="tab-pane" id="skills">
+                    <p><strong>Keahlian Utama:</strong></p>
+                    <ul>
+                        <li>UI/UX Design & Prototyping</li>
+                        <li>Front-End (HTML, CSS, JavaScript)</li>
+                        <li>React JS & Tailwind CSS</li>
+                        <li>Figma & Adobe XD</li>
+                    </ul>
+                </div>
+                <div class="tab-pane" id="contact">
+                    <p><strong>Mari terhubung!</strong></p>
+                    <p>Email: alya.permata@email.com<br>Telepon: +62 812 3456 7890</p>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button class="btn" onclick="alert('Terima kasih telah menghubungi saya! Mari kita bekerja sama.')">Hubungi Saya</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            const tabContents = document.querySelectorAll('.tab-pane');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Hapus kelas aktif dari semua tombol
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Tampilkan konten tab yang diklik dan tandai tombolnya
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+
