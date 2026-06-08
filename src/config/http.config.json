@@ -1,0 +1,15 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "timeout_seconds": 30,
+  "enable_tls": false,
+  "cert_path": null,
+  "key_path": null,
+  "public_dir": "./public",
+  "max_body_size_bytes": 1048576,
+  "enable_compression": true,
+  "log_file_path": "/var/log/server.log",
+  "max_connections": 10000,
+  "worker_threads": 4,
+  "log_level": "info"
+}
